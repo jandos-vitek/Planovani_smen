@@ -1,0 +1,25 @@
+{
+  "name": "R5X",
+  "description": "Nedostatek personálu",
+  "start_date": "2027-02-01",
+  "day_count": 7,
+  "required_doctors": {
+    "weekday": {"day": 2, "night": 2},
+    "weekend": {"day": 2, "night": 2}
+  },
+  "doctors": [
+    {"name": "Adam", "qualifications": []},
+    {"name": "Barbora", "qualifications": []},
+    {"name": "Cyril", "qualifications": []},
+    {"name": "David", "qualifications": []},
+    {"name": "Eva", "qualifications": []},
+    {"name": "Filip", "qualifications": []}
+  ],
+  "rules": [
+    {"type": "unavailable_dates", "enabled": true, "doctor": "Adam", "first_date": "2027-02-05", "last_date": "2027-02-05", "shift": "both"},
+    {"type": "unavailable_dates", "enabled": true, "doctor": "Barbora", "first_date": "2027-02-05", "last_date": "2027-02-05", "shift": "both"},
+    {"type": "unavailable_dates", "enabled": true, "doctor": "Cyril", "first_date": "2027-02-05", "last_date": "2027-02-05", "shift": "both"},
+    {"type": "unavailable_dates", "enabled": true, "doctor": "David", "first_date": "2027-02-05", "last_date": "2027-02-05", "shift": "both"},
+    {"type": "one_shift_per_day", "enabled": true, "doctor": null}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "VO1",
+  "description": "Jednoduché plánování",
+  "start_date": "2027-02-01",
+  "day_count": 2,
+  "required_doctors": {
+    "weekday": {"day": 1, "night": 1},
+    "weekend": {"day": 1, "night": 1}
+  },
+  "doctors": [
+    {"name": "Adam", "qualifications": []},
+    {"name": "Barbora", "qualifications": []}
+  ],
+  "rules": [
+    {"type": "one_shift_per_day", "enabled": true, "doctor": null}
+  ]
+}

@@ -1,0 +1,64 @@
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1,
+.navigation,
+.message {
+  text-align: center;
+}
+
+.navigation,
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.buttons button {
+  min-width: 200px;
+  min-height: 60px;
+  font-size: 18px;
+}
+
+.field {
+  display: block;
+  margin: 12px 0;
+}
+
+.field input,
+.field select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  font-size: 16px;
+}
+
+.checkbox {
+  display: inline-block;
+  margin: 4px 12px 4px 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+}
+
+table {
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 4px 8px;
+  border: 1px solid;
+  text-align: left;
+}

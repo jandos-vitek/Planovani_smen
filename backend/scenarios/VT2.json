@@ -1,0 +1,26 @@
+{
+  "name": "VT2",
+  "description": "Individuální dostupnost lékařů",
+  "start_date": "2027-02-01",
+  "day_count": 7,
+  "required_doctors": {
+    "weekday": {"day": 1, "night": 1},
+    "weekend": {"day": 1, "night": 1}
+  },
+  "doctors": [
+    {"name": "Adam", "qualifications": []},
+    {"name": "Barbora", "qualifications": []},
+    {"name": "Cyril", "qualifications": []},
+    {"name": "David", "qualifications": []},
+    {"name": "Eva", "qualifications": []}
+  ],
+  "rules": [
+    {"type": "unavailable_weekdays", "enabled": true, "doctor": "Adam", "weekdays": ["monday", "wednesday"], "shift": "both", "except_last_in_month": false},
+    {"type": "unavailable_weekdays", "enabled": true, "doctor": "Barbora", "weekdays": ["saturday", "sunday"], "shift": "both", "except_last_in_month": false},
+    {"type": "only_shift", "enabled": true, "doctor": "Cyril", "shift": "night", "first_date": null, "last_date": null},
+    {"type": "min_shifts", "enabled": true, "doctor": "David", "count": 2, "period": "week", "shift": "both"},
+    {"type": "max_shifts", "enabled": true, "doctor": "Eva", "count": 3, "period": "week", "shift": "both"},
+    {"type": "one_shift_per_day", "enabled": true, "doctor": null},
+    {"type": "no_day_after_night", "enabled": true, "doctor": null}
+  ]
+}

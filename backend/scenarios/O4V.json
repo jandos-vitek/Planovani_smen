@@ -1,0 +1,34 @@
+{
+  "name": "O4V",
+  "description": "Změny v průběhu plánovaného období",
+  "start_date": "2027-02-01",
+  "day_count": 28,
+  "required_doctors": {
+    "weekday": {"day": 3, "night": 2},
+    "weekend": {"day": 2, "night": 2}
+  },
+  "doctors": [
+    {"name": "Adam", "qualifications": []},
+    {"name": "Barbora", "qualifications": []},
+    {"name": "Cyril", "qualifications": []},
+    {"name": "David", "qualifications": []},
+    {"name": "Eva", "qualifications": []},
+    {"name": "Filip", "qualifications": []},
+    {"name": "Gabriela", "qualifications": []},
+    {"name": "Hana", "qualifications": []},
+    {"name": "Ivan", "qualifications": []},
+    {"name": "Jana", "qualifications": []}
+  ],
+  "rules": [
+    {"type": "unavailable_dates", "enabled": true, "doctor": "Adam", "first_date": "2027-02-08", "last_date": "2027-02-14", "shift": "both"},
+    {"type": "unavailable_weekdays", "enabled": true, "doctor": "Barbora", "weekdays": ["monday"], "shift": "both", "except_last_in_month": true},
+    {"type": "only_shift", "enabled": true, "doctor": "Cyril", "shift": "day", "first_date": "2027-02-01", "last_date": "2027-02-14"},
+    {"type": "max_shifts", "enabled": true, "doctor": "David", "count": 8, "period": "whole", "shift": "both"},
+    {"type": "not_together", "enabled": true, "doctors": ["Eva", "Filip"], "except_weekends": true},
+    {"type": "max_consecutive_days", "enabled": true, "doctor": "Gabriela", "count": 3},
+    {"type": "min_shifts", "enabled": true, "doctor": "Hana", "count": 1, "period": "week", "shift": "day"},
+    {"type": "prefers_shift", "enabled": true, "doctor": "Ivan", "shift": "night"},
+    {"type": "prefers_shift", "enabled": true, "doctor": "Jana", "shift": "day"},
+    {"type": "one_shift_per_day", "enabled": true, "doctor": null}
+  ]
+}

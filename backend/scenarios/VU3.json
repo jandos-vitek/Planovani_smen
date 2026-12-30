@@ -1,0 +1,30 @@
+{
+  "name": "VU3",
+  "description": "Kvalifikace a vztahy mezi lékaři",
+  "start_date": "2027-02-01",
+  "day_count": 7,
+  "required_doctors": {
+    "weekday": {"day": 2, "night": 2},
+    "weekend": {"day": 2, "night": 2}
+  },
+  "doctors": [
+    {"name": "Adam", "qualifications": ["chirurgie"]},
+    {"name": "Barbora", "qualifications": ["chirurgie"]},
+    {"name": "Cyril", "qualifications": ["chirurgie"]},
+    {"name": "David", "qualifications": []},
+    {"name": "Eva", "qualifications": []},
+    {"name": "Filip", "qualifications": []},
+    {"name": "Gabriela", "qualifications": ["chirurgie", "intenzivní medicína"]},
+    {"name": "Hana", "qualifications": ["anesteziologie"]}
+  ],
+  "rules": [
+    {"type": "min_qualified", "enabled": true, "qualification": "chirurgie", "count": 1, "shift": "both"},
+    {"type": "one_shift_per_day", "enabled": true, "doctor": null},
+    {"type": "only_with", "enabled": true, "doctor": "David", "partners": ["Adam", "Gabriela"]},
+    {"type": "not_together", "enabled": true, "doctors": ["Barbora", "Cyril"], "except_weekends": false},
+    {"type": "unavailable_weekdays", "enabled": true, "doctor": "Eva", "weekdays": ["tuesday", "thursday"], "shift": "both", "except_last_in_month": false},
+    {"type": "unavailable_weekdays", "enabled": true, "doctor": "Filip", "weekdays": ["saturday", "sunday"], "shift": "both", "except_last_in_month": false},
+    {"type": "no_consecutive_nights", "enabled": true, "doctor": "Gabriela"},
+    {"type": "only_shift", "enabled": true, "doctor": "Hana", "shift": "day", "first_date": null, "last_date": null}
+  ]
+}
