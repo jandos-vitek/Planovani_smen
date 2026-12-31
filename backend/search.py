@@ -4,10 +4,8 @@ import rules
 
 
 class ScheduleSearch:
-    def __init__(self, scenario, limit, max_saved_count):
+    def __init__(self, scenario):
         self.scenario = scenario
-        self.limit = limit
-        self.max_saved_count = max_saved_count
         self.slots = rules.build_slots(scenario)
         self.rule_groups = rules.split_rules(scenario)
         self.doctor_names = []
@@ -79,19 +77,12 @@ class ScheduleSearch:
                     return False
         return True
 
-    def is_limit_reached(self):
-        if self.limit is None:
-            return False
-        return self.found_count >= self.limit
-
     def should_stop(self):
-        return self.is_limit_reached()
+        return False
 
     def record_schedule(self):
-        self.found_count = self.found_count + 1
-        if len(self.saved_schedules) < self.max_saved_count:
-            finished_schedule = tuple(self.schedule)
-            self.saved_schedules.append(finished_schedule)
+        finished_schedule = tuple(self.schedule)
+        self.saved_schedules.append(finished_schedule)
 
     def search_from(self, index):
         if index == self.end_index:
@@ -192,24 +183,6 @@ class ScheduleSearch:
         if problem["blocked_period"] is not None:
             return problem
         return None
-
-    def run(self):
-        problem = self.find_problem()
-        if problem is None:
-            self.search_from(0)
-        status = "complete"
-        if self.is_limit_reached():
-            status = "limit_reached"
-        elif self.found_count == 0:
-            status = "no_solution"
-        return {
-            "status": status,
-            "problem": problem,
-            "found_count": self.found_count,
-            "checked_count": self.checked_count,
-            "furthest_slot": self.slots[self.furthest_index],
-            "schedules": self.sort_by_preferences(),
-        }
 
     def sort_by_preferences(self):
         ranked_schedules = []

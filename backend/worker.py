@@ -1,7 +1,4 @@
-import multiprocessing
-import os
 import signal
-import threading
 import traceback
 
 from search import ScheduleSearch
@@ -20,7 +17,9 @@ def reserve_place(counter, maximum):
 
 class WorkerSearch(ScheduleSearch):
     def __init__(self, worker_number, settings, shared):
-        super().__init__(settings["scenario"], settings["limit"], settings["max_saved_count"])
+        super().__init__(settings["scenario"])
+        self.limit = settings["limit"]
+        self.max_saved_count = settings["max_saved_count"]
         self.worker_number = worker_number
         self.message_queue = shared["message_queue"]
         self.stop_event = shared["stop_event"]
@@ -102,16 +101,8 @@ class WorkerSearch(ScheduleSearch):
                 self.send_message("task_finished", task["number"])
 
 
-def exit_after_parent():
-    parent = multiprocessing.parent_process()
-    parent.join()
-    os._exit(1)
-
-
 def run_worker(worker_number, settings, shared):
     signal.signal(signal.SIGINT, signal.SIG_IGN)
-    parent_watcher = threading.Thread(target=exit_after_parent, daemon=True)
-    parent_watcher.start()
     try:
         search = WorkerSearch(worker_number, settings, shared)
         search.process_tasks(shared["task_queue"])

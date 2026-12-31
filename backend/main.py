@@ -13,16 +13,6 @@ from manager import RunManager
 SERVER_THREAD_COUNT = 8
 
 
-def load_origins():
-    origins_text = os.environ.get("ALLOWED_ORIGINS", "")
-    origins = []
-    for origin in origins_text.split(","):
-        clean_origin = origin.strip()
-        if clean_origin != "":
-            origins.append(clean_origin)
-    return origins
-
-
 def lock_single_instance(port):
     lock_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     try:
@@ -43,12 +33,9 @@ def main():
     lock_socket = lock_single_instance(lock_port)
     event_log = EventLog(storage.LOG_PATH, "application")
     event_log.write("application_started")
-    event_log.close()
-    storage.mark_interrupted_runs()
     max_saved_count = int(os.environ.get("MAX_SAVED_SCHEDULES", "10000"))
     app.config["MANAGER"] = RunManager(max_saved_count)
     app.config["CONTROL_PASSWORD"] = password
-    app.config["ALLOWED_ORIGINS"] = load_origins()
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", "5000"))
     print(f"Backend běží na adrese http://{host}:{port}", flush=True)

@@ -1,5 +1,3 @@
-export const API_URL = import.meta.env.VITE_API_URL;
-
 export async function callBackend(method, address, password, data) {
   const options = { method: method, headers: {}, signal: AbortSignal.timeout(15000) };
   if (method !== "GET") {
@@ -12,7 +10,7 @@ export async function callBackend(method, address, password, data) {
   let response;
   let result;
   try {
-    response = await fetch(API_URL + address, options);
+    response = await fetch(address, options);
     result = await response.json();
   } catch (error) {
     throw new Error("Server neodpovídá.");

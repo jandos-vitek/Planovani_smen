@@ -1,4 +1,3 @@
-import json
 import threading
 import traceback
 from datetime import datetime
@@ -14,9 +13,10 @@ class ConflictError(Exception):
     pass
 
 
-def get_time_text():
+def create_run_id(scenario_name):
     current_time = datetime.now()
-    return current_time.isoformat(timespec="seconds")
+    time_text = current_time.strftime("%Y-%m-%d_%H-%M-%S-%f")
+    return time_text + "_" + scenario_name
 
 
 class RunManager:
@@ -25,7 +25,6 @@ class RunManager:
         self.command_lock = threading.Lock()
         self.run = None
         self.coordinator = None
-        self.event_log = None
         self.thread = None
         self.is_closing = False
 
@@ -45,7 +44,15 @@ class RunManager:
 
     def start_run(self, parameters):
         scenario = storage.load_scenario(parameters["scenario_name"])
-        run = self.create_run(parameters, scenario)
+        run = {
+            "id": create_run_id(scenario["name"]),
+            "status": "running",
+            "scenario": scenario,
+            "scenario_name": parameters["scenario_name"],
+            "process_count": parameters["process_count"],
+            "limit": parameters.get("limit"),
+            "timeout": parameters.get("timeout"),
+        }
         event_log = EventLog(storage.LOG_PATH, run["id"])
         coordinator = Coordinator(
             scenario,
@@ -55,46 +62,20 @@ class RunManager:
             run["timeout"],
             event_log,
         )
-        self.event_log = event_log
         self.coordinator = coordinator
         self.run = run
         self.thread = threading.Thread(target=self.execute_run, args=(run, coordinator, event_log))
         self.thread.start()
 
-    def create_run(self, parameters, scenario):
-        run = {
-            "id": storage.create_run_folder(scenario["name"]),
-            "status": "running",
-            "started_at": get_time_text(),
-            "finished_at": None,
-            "problem": None,
-            "scenario": scenario,
-            "scenario_name": parameters["scenario_name"],
-            "mode": parameters["mode"],
-            "process_count": parameters["process_count"],
-            "limit": parameters.get("limit"),
-            "timeout": parameters.get("timeout"),
-        }
-        storage.save_run(run)
-        return run
-
     def execute_run(self, run, coordinator, event_log):
-        finished_run = dict(run)
         try:
             result = coordinator.run()
-            schedules = result.pop("schedules")
-            finished_run.update(result)
-            finished_run["finished_at"] = get_time_text()
-            storage.save_schedules(run["id"], schedules)
-            storage.save_run(finished_run)
         except Exception:
-            event_log.write("saving_failed", traceback.format_exc())
-            finished_run.update(coordinator.get_summary())
-            finished_run["status"] = "error"
-            finished_run["error_text"] = "Výsledek se nepodařilo uložit."
-        finally:
-            event_log.close()
-            run.update(finished_run)
+            event_log.write("run_failed", traceback.format_exc())
+            result = coordinator.get_summary()
+            result["status"] = "error"
+            result["error_text"] = "Výpočet skončil neočekávanou chybou."
+        run.update(result)
 
     def pause(self):
         with self.command_lock:
@@ -128,10 +109,16 @@ class RunManager:
             self.is_closing = True
             self.stop_current_run()
 
+    def get_results(self):
+        with self.command_lock:
+            if self.run is None or self.is_running():
+                raise ConflictError("Výsledky ještě nejsou hotové.")
+            return self.run, self.coordinator.schedules
+
     def is_scenario_changed(self):
         try:
             current_scenario = storage.load_scenario(self.run["scenario_name"])
-        except (OSError, json.JSONDecodeError):
+        except (OSError, ValueError):
             return True
         return current_scenario != self.run["scenario"]
 

@@ -1,0 +1,13 @@
+[Unit]
+Description=Planovani smen lekaru
+After=network.target
+
+[Service]
+User=UZIVATEL
+WorkingDirectory=/home/UZIVATEL/Planovani_smen/backend
+ExecStart=/home/UZIVATEL/Planovani_smen/.venv/bin/python main.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

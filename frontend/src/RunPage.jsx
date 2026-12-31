@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { API_URL, callBackend } from "./api.js";
+import { callBackend } from "./api.js";
 import { formatNumber, isWholeNumber } from "./helpers.js";
 import RunStatus from "./RunStatus.jsx";
 import SelectField, { createChoices } from "./SelectField.jsx";
@@ -84,7 +84,6 @@ export default function RunPage({ password }) {
   function start() {
     const parameters = {
       scenario_name: form.scenario_name,
-      mode: form.mode,
       process_count: Number(form.process_count),
     };
     if (form.mode !== "unlimited") {
@@ -104,11 +103,11 @@ export default function RunPage({ password }) {
   }
 
   function downloadResults() {
-    window.location.href = API_URL + "/api/runs/" + status.run.id + "/csv";
+    window.location.href = "/api/results";
   }
 
   function downloadLogs() {
-    window.location.href = API_URL + "/api/logs";
+    window.location.href = "/api/logs";
   }
 
   if (status === null) {

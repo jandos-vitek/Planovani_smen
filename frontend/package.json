@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "build:raspberry": "vite build --mode raspberry --outDir ../build-raspberry"
+    "build": "vite build"
   },
   "dependencies": {
     "react": "^19.3.1",

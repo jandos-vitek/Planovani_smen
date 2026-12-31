@@ -14,13 +14,11 @@ WEEKDAY_LABELS = {
 }
 
 STATUS_LABELS = {
-    "running": "výpočet běží",
     "complete": "úplný výsledek, vše bylo prohledáno",
     "no_solution": "žádný přípustný rozpis neexistuje",
     "limit_reached": "zastaveno limitem, další rozpisy mohou existovat",
     "timeout_reached": "zastaveno časem, další rozpisy mohou existovat",
     "stopped_by_user": "zastaveno uživatelem, další rozpisy mohou existovat",
-    "interrupted": "přerušeno ukončením aplikace, výsledek není úplný",
     "error": "chyba, výsledek není úplný",
 }
 

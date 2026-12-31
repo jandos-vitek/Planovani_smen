@@ -35,7 +35,7 @@ class Coordinator:
         self.timeout = timeout
         self.event_log = event_log
         self.process_count = process_count
-        self.search = ScheduleSearch(scenario, None, 0)
+        self.search = ScheduleSearch(scenario)
         self.slots = self.search.slots
         self.processes = {}
         self.finished_workers = []
@@ -147,7 +147,7 @@ class Coordinator:
 
     def find_starts(self, length):
         scenario = self.settings["scenario"]
-        start_search = ScheduleSearch(scenario, None, float("inf"))
+        start_search = ScheduleSearch(scenario)
         start_search.end_index = length
         start_search.search_from(0)
         self.furthest_index = start_search.furthest_index
@@ -356,7 +356,7 @@ class Coordinator:
         self.end_time = time.monotonic()
         self.search.saved_schedules = self.schedules
         self.schedules = self.search.sort_by_preferences()
-        result = {"status": self.get_status(problem), "problem": problem, "schedules": self.schedules}
+        result = {"status": self.get_status(problem), "problem": problem}
         result.update(self.get_summary())
         self.write_event("run_finished", f"{result['status']}, found {self.found_count}")
         return result

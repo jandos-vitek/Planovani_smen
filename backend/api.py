@@ -1,11 +1,9 @@
 import hmac
-import json
 import os
 import threading
 import traceback
 
 from flask import Flask, Response, current_app, jsonify, request, send_file
-from werkzeug.exceptions import HTTPException
 
 import storage
 from coordinator import get_core_count
@@ -41,40 +39,19 @@ def check_password():
     return create_error("Nesprávné heslo.", 401)
 
 
-@app.after_request
-def add_cors_headers(response):
-    origin = request.headers.get("Origin")
-    response.headers["Vary"] = "Origin"
-    if origin in current_app.config["ALLOWED_ORIGINS"]:
-        response.headers["Access-Control-Allow-Origin"] = origin
-        response.headers["Access-Control-Allow-Headers"] = "Content-Type, X-Password"
-        response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE"
-    return response
-
-
 @app.errorhandler(ValueError)
 def handle_value_error(error):
     return create_error(str(error), 400)
 
 
-@app.errorhandler(json.JSONDecodeError)
-def handle_damaged_file(error):
-    return create_error("Soubor na serveru je poškozený.", 500)
-
-
 @app.errorhandler(FileNotFoundError)
 def handle_missing_file(error):
-    return create_error("Požadovaná situace nebo výpočet neexistuje.", 404)
+    return create_error("Požadovaná situace neexistuje.", 404)
 
 
 @app.errorhandler(ConflictError)
 def handle_conflict(error):
     return create_error(str(error), 409)
-
-
-@app.errorhandler(HTTPException)
-def handle_http_error(error):
-    return create_error("Požadavek není platný.", error.code)
 
 
 @app.errorhandler(Exception)
@@ -169,11 +146,9 @@ def download_logs():
     return send_file(storage.LOG_PATH, mimetype="text/plain", as_attachment=True, download_name="events.log")
 
 
-@app.get("/api/runs/<run_id>/csv")
-def download_csv(run_id):
-    run = storage.load_run(run_id)
-    schedules = storage.load_schedules(run_id)
-    csv_data = build_csv(run, schedules)
-    response = Response(csv_data, mimetype="text/csv")
-    response.headers["Content-Disposition"] = f"attachment; filename={run_id}.csv"
+@app.get("/api/results")
+def download_results():
+    run, schedules = get_manager().get_results()
+    response = Response(build_csv(run, schedules), mimetype="text/csv")
+    response.headers["Content-Disposition"] = f"attachment; filename={run['id']}.csv"
     return response
