@@ -1,22 +1,83 @@
+body {
+  margin: 0;
+  background-color: rgb(186, 204, 255);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
 .page {
   max-width: 900px;
-  margin: 0 auto;
-  padding: 16px;
+  margin: 20px auto;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 15px;
+  background-color: white;
+  box-shadow: 5px 2px 20px rgba(0, 0, 0, 0.1);
 }
 
 h1,
+h2,
 .navigation,
 .message {
   text-align: center;
 }
 
-.navigation,
+fieldset {
+  max-width: 600px;
+  margin: 15px auto;
+  padding: 0;
+  border: none;
+}
+
+legend {
+  font-weight: bold;
+}
+
+.field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 600px;
+  margin: 10px auto;
+}
+
+.checkbox {
+  display: inline-block;
+  margin: 5px 15px 5px 0;
+}
+
+input,
+select,
+button {
+  padding: 8px;
+  border: 1px solid gray;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.field input,
+.field select {
+  width: 280px;
+  box-sizing: border-box;
+}
+
+button {
+  margin: 3px;
+  background-color: black;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: lightgray;
+  color: dimgray;
+  cursor: default;
+}
+
 .buttons {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  margin: 16px 0;
 }
 
 .buttons button {
@@ -25,40 +86,60 @@ h1,
   font-size: 18px;
 }
 
-.field {
-  display: block;
-  margin: 12px 0;
-}
-
-.field input,
-.field select {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 36px;
-  font-size: 16px;
-}
-
-.checkbox {
-  display: inline-block;
-  margin: 4px 12px 4px 0;
-}
-
 .summary {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 4px 16px;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 15px;
+}
+
+.summary dd {
+  margin: 0;
+  font-weight: bold;
 }
 
 table {
   width: 100%;
-  margin: 16px 0;
+  margin: 20px 0;
   border-collapse: collapse;
+}
+
+caption {
+  font-weight: bold;
 }
 
 th,
 td {
-  padding: 4px 8px;
-  border: 1px solid;
+  padding: 8px;
+  border-bottom: 1px solid lightgray;
   text-align: left;
+}
+
+td button {
+  padding: 5px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .page {
+    margin: 0;
+    padding: 10px;
+    border-radius: 0;
+    font-size: 14px;
+  }
+
+  .field {
+    display: block;
+  }
+
+  .field input,
+  .field select {
+    width: 100%;
+  }
+
+  th,
+  td {
+    padding: 4px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
 }
